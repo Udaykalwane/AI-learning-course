@@ -1,40 +1,55 @@
-# AI Learning Course
+# AI Learning Course Website
 
-A Django website for presenting an AI video-creation course and collecting course enquiries.
+A Django-based course website built to present an AI video-creation course and collect student enquiries. This project demonstrates a practical Python/Django application with database-backed content, form validation, an admin interface, and automated tests.
+
+![Django CI](https://github.com/Udaykalwane/AI-learning-course/actions/workflows/django.yml/badge.svg)
 
 ## Features
 
-- Course landing page with plans, curriculum, FAQs and sample videos.
-- Enquiry form with phone-number validation and consent.
-- Django admin for managing course content and leads.
-- Optional email alerts for new enquiries.
-- WhatsApp click-to-chat link.
+- **Course landing page:** displays course plans, curriculum modules, FAQs, testimonials, and sample videos.
+- **Enquiry form:** collects prospective student details, validates email and phone input, and requires contact consent.
+- **Database-backed content:** course plans and page content are managed through Django models.
+- **Admin dashboard:** Django Admin can be used to manage course content and enquiry records.
+- **Lead notifications:** optional email alerts can notify the site owner about new enquiries.
+- **WhatsApp contact:** provides a click-to-chat path for follow-up.
+- **Automated checks:** GitHub Actions runs Django system checks and the test suite on pushes and pull requests.
 
 ## Tech stack
 
-- Python and Django
-- SQLite for local development; PostgreSQL can be configured for production.
-- Tailwind CSS CDN and project CSS
-- Optional Redis cache and SMTP email
+| Area | Technology |
+|---|---|
+| Backend | Python, Django |
+| Database | SQLite for local development; PostgreSQL supported through `DATABASE_URL` |
+| Frontend | Django Templates, HTML, Tailwind CSS, custom CSS |
+| Forms | Django Forms, phonenumbers |
+| Static files | WhiteNoise |
+| Configuration | Environment variables, python-dotenv |
+| CI | GitHub Actions |
 
-## Run locally (Windows PowerShell)
+## Run locally
 
-1. Install a supported Python version and Git.
-2. Clone the repository and open its folder:
+### Requirements
+
+- Python 3.12 or a compatible version supported by the dependencies
+- Git
+
+### Windows PowerShell
+
+1. Clone the repository:
 
    ```powershell
    git clone https://github.com/Udaykalwane/AI-learning-course.git
    cd AI-learning-course
    ```
 
-3. Create and activate a virtual environment:
+2. Create and activate a virtual environment:
 
    ```powershell
    py -m venv .venv
    .\.venv\Scripts\Activate.ps1
    ```
 
-4. Install dependencies and create your local environment file:
+3. Install dependencies and create your local environment file:
 
    ```powershell
    python -m pip install --upgrade pip
@@ -42,69 +57,61 @@ A Django website for presenting an AI video-creation course and collecting cours
    Copy-Item .env.example .env
    ```
 
-5. Open `.env` and replace `SECRET_KEY` with a private random value. Keep `DEBUG=True` only on your own computer.
+4. Open `.env`. For local development, keep `DEBUG=True` and set a private `SECRET_KEY`. Never commit your real `.env` file.
 
-6. Apply migrations, create an admin account and start the server:
+5. Run checks, apply migrations, and start the development server:
 
    ```powershell
    python manage.py check
    python manage.py migrate
-   python manage.py createsuperuser
    python manage.py runserver
    ```
 
-7. Visit `http://127.0.0.1:8000/` and `http://127.0.0.1:8000/admin/`.
+6. Open:
+   - Website: http://127.0.0.1:8000/
+   - Admin: http://127.0.0.1:8000/admin/
 
-## Optional sample content
+   Create an admin account when needed with `python manage.py createsuperuser`.
 
-Review `main/seed.py` before running it. It contains example course plans, prices and marketing copy. Run it only if those examples are appropriate for your project:
-
-```powershell
-python main/seed.py
-```
-
-## Tests
-
-Run the automated tests with:
+## Run tests
 
 ```powershell
-python manage.py test
+python manage.py test --verbosity 2
 ```
 
-## Production configuration
+The same Django check and test commands are run by the GitHub Actions workflow.
 
-Set environment variables in your hosting provider; do not upload a real `.env` file.
+## Project structure
 
-Required:
-- `SECRET_KEY`: a long, private Django secret.
-- `DEBUG=False`.
-- `ALLOWED_HOSTS`: comma-separated production hostnames.
-- `CSRF_TRUSTED_ORIGINS`: full HTTPS origins, comma-separated, when required by your domain/proxy.
-
-Recommended:
-- `DATABASE_URL`: managed PostgreSQL connection string.
-- `REDIS_URL`: shared Redis cache for rate limits across multiple workers.
-- Email settings for enquiry notifications.
-- `SECURE_SSL_REDIRECT=True` only after HTTPS is active.
-
-Build static files during deployment:
-
-```bash
-python manage.py collectstatic --noinput
-python manage.py migrate
-gunicorn config.wsgi:application
+```text
+config/       Django project settings and URL configuration
+leads/        Enquiry form, lead model, validation and notifications
+main/         Course content models, views and page routes
+templates/    Django HTML templates
+static/       CSS and frontend static assets
+.github/      GitHub Actions workflow
 ```
 
-The included `Procfile` gives platforms that support it the Gunicorn start command. Uploaded media needs persistent or object storage on hosts with ephemeral filesystems.
+## Current scope and limitations
 
-## Before launch
+- This is a learning and portfolio project, not a deployed production service.
+- Enquiry email alerts are optional and require SMTP environment variables.
+- WhatsApp is currently a click-to-chat flow; automated WhatsApp API messaging is not implemented.
+- Payment processing is not implemented.
+- Before public use, review the policy pages and replace any sample business, course, pricing, or legal information with accurate details.
+- The Tailwind Play CDN is convenient during development; a compiled Tailwind build would be preferable for a production deployment.
 
-- Replace all unfinished policy-page placeholders with accurate business, privacy, contact and refund information.
-- Confirm course prices, claims, contact details and seed content.
-- Configure HTTPS, database backups, email and persistent media storage.
-- Review the Django deployment checklist: https://docs.djangoproject.com/en/stable/howto/deployment/checklist/
-- Tailwind's Play CDN is intended for development; compile Tailwind assets for production: https://tailwindcss.com/docs/installation
+## What this project demonstrates
 
-## Project status
+- Structuring a Django project into reusable apps.
+- Defining database models and using Django Admin.
+- Building and validating forms.
+- Managing configuration through environment variables.
+- Handling static files with WhiteNoise.
+- Writing Django tests and running them automatically with GitHub Actions.
 
-This repository is a work in progress. WhatsApp message sending is not implemented as an automated API integration; the current site provides a click-to-chat path. Automated tests and deployment checks must pass in the target environment before launch.
+## Author
+
+**Uday Kalwane**
+
+GitHub: https://github.com/Udaykalwane
