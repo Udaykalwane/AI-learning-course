@@ -1,0 +1,72 @@
+<form method="post" action="{% url 'submit_inquiry' %}#inquiry" class="mt-8 space-y-5">
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+  <div class="rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-300">
+    {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Trap for spam bots. Real people never see this. -->
+  <div style="position:absolute;left:-9999px;" aria-hidden="true">
+    <label for="{{ form.website.id_for_label }}">Leave this empty</label>
+    {{ form.website }}
+  </div>
+
+  {{ form.source }}
+
+  <div>
+    <label for="{{ form.name.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-300">{{ form.name.label }} *</label>
+    {{ form.name }}
+    {% for error in form.name.errors %}<p class="mt-1 text-sm text-red-400">{{ error }}</p>{% endfor %}
+  </div>
+
+  <div>
+    <label for="{{ form.whatsapp_number.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-300">{{ form.whatsapp_number.label }} *</label>
+    {{ form.whatsapp_number }}
+    {% for error in form.whatsapp_number.errors %}<p class="mt-1 text-sm text-red-400">{{ error }}</p>{% endfor %}
+  </div>
+
+  <div>
+    <label for="{{ form.email.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-300">{{ form.email.label }}</label>
+    {{ form.email }}
+    {% for error in form.email.errors %}<p class="mt-1 text-sm text-red-400">{{ error }}</p>{% endfor %}
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="{{ form.city.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-300">{{ form.city.label }}</label>
+      {{ form.city }}
+      {% for error in form.city.errors %}<p class="mt-1 text-sm text-red-400">{{ error }}</p>{% endfor %}
+    </div>
+    <div>
+      <label for="{{ form.experience_level.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-300">{{ form.experience_level.label }}</label>
+      {{ form.experience_level }}
+      {% for error in form.experience_level.errors %}<p class="mt-1 text-sm text-red-400">{{ error }}</p>{% endfor %}
+    </div>
+  </div>
+
+  <div>
+    <label for="{{ form.plan_interest.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-300">{{ form.plan_interest.label }}</label>
+    {{ form.plan_interest }}
+    {% for error in form.plan_interest.errors %}<p class="mt-1 text-sm text-red-400">{{ error }}</p>{% endfor %}
+  </div>
+
+  <div>
+    <label for="{{ form.message.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-300">{{ form.message.label }}</label>
+    {{ form.message }}
+    {% for error in form.message.errors %}<p class="mt-1 text-sm text-red-400">{{ error }}</p>{% endfor %}
+  </div>
+
+  <div>
+    <label class="flex items-start gap-3 text-sm text-slate-300">
+      {{ form.consent }}
+      <span>{{ form.consent.label }}</span>
+    </label>
+    {% for error in form.consent.errors %}<p class="mt-1 text-sm text-red-400">{{ error }}</p>{% endfor %}
+  </div>
+
+  <button type="submit" class="w-full rounded-full bg-violet-600 py-3 font-semibold text-white hover:bg-violet-500">
+    Send Enquiry
+  </button>
+</form>

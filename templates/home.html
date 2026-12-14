@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ============ 1. HERO ============ -->
+<section class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-x-0 -top-40 mx-auto h-96 max-w-3xl rounded-full bg-violet-600/30 blur-3xl"></div>
+  <div class="relative mx-auto max-w-4xl px-4 py-20 text-center md:py-28">
+    <p class="inline-block rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-300">
+      AI Video Generator Course
+    </p>
+    <h1 class="mt-6 text-4xl font-bold leading-tight md:text-6xl">
+      Create Professional AI Videos
+      <span class="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Without Any Editing Skills</span>
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-400">
+      Learn the full process step by step: script, AI video, voiceover, editing and earning. Even if you are a complete beginner.
+    </p>
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a href="#inquiry" class="rounded-full bg-violet-600 px-8 py-3 font-semibold hover:bg-violet-500">Enquire Now</a>
+      <a href="#curriculum" class="rounded-full border border-white/20 px-8 py-3 font-semibold hover:bg-white/10">See Curriculum</a>
+    </div>
+    <div class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-slate-400">
+      <span>✓ Beginner friendly</span>
+      <span>✓ Hands-on projects</span>
+      <span>✓ Step-by-step lessons</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. SAMPLE VIDEOS (shows only if you added some) ============ -->
+{% if videos %}
+<section class="scroll-mt-20 py-16">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="text-center text-3xl font-bold md:text-4xl">Videos made with AI</h2>
+    <p class="mt-3 text-center text-slate-400">This is what you will be able to create.</p>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for video in videos %}
+      <a href="{{ video.video_url|default:'#' }}" target="_blank" rel="noopener"
+         class="group block overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
+        {% if video.thumbnail %}
+          <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}"
+               class="aspect-video w-full object-cover transition group-hover:scale-105">
+        {% else %}
+          <div class="flex aspect-video w-full items-center justify-center bg-gradient-to-br from-violet-600/40 to-fuchsia-600/20 text-4xl">▶</div>
+        {% endif %}
+        <p class="p-4 font-medium">{{ video.title }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ 3. WHAT YOU WILL LEARN ============ -->
+<section class="scroll-mt-20 py-16">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="text-center text-3xl font-bold md:text-4xl">What you will learn</h2>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-2xl border border-white/10 bg-slate-900 p-6">
+        <h3 class="font-semibold">Write scripts with AI</h3>
+        <p class="mt-2 text-sm text-slate-400">Turn a simple idea into a ready script and storyboard.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-slate-900 p-6">
+        <h3 class="font-semibold">Generate video clips</h3>
+        <p class="mt-2 text-sm text-slate-400">Use the best AI video tools and write prompts that give great results.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-slate-900 p-6">
+        <h3 class="font-semibold">Voiceovers and avatars</h3>
+        <p class="mt-2 text-sm text-slate-400">Add natural AI voices and talking avatars to your videos.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-slate-900 p-6">
+        <h3 class="font-semibold">Edit like a pro</h3>
+        <p class="mt-2 text-sm text-slate-400">Add subtitles, music and effects to finish your video.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-slate-900 p-6">
+        <h3 class="font-semibold">Reels, Shorts and ads</h3>
+        <p class="mt-2 text-sm text-slate-400">Make videos for Instagram, YouTube and business promotion.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-slate-900 p-6">
+        <h3 class="font-semibold">Earn with your skill</h3>
+        <p class="mt-2 text-sm text-slate-400">Find clients, work as a freelancer or grow your own channel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CURRICULUM ============ -->
+<section id="curriculum" class="scroll-mt-20 py-16">
+  <div class="mx-auto max-w-3xl px-4">
+    <h2 class="text-center text-3xl font-bold md:text-4xl">Course curriculum</h2>
+    <p class="mt-3 text-center text-slate-400">Click a module to see what is inside.</p>
+    <div class="mt-10 space-y-3">
+      {% for module in modules %}
+      <details class="group rounded-2xl border border-white/10 bg-slate-900 p-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+          <span class="font-semibold">
+            <span class="mr-2 text-violet-400">{{ forloop.counter }}.</span>{{ module.title }}
+          </span>
+          <span class="text-slate-400 transition group-open:rotate-180">▼</span>
+        </summary>
+        {% if module.description %}<p class="mt-3 text-slate-400">{{ module.description }}</p>{% endif %}
+        {% if module.topic_list %}
+        <ul class="mt-3 space-y-1 text-sm text-slate-300">
+          {% for topic in module.topic_list %}<li>• {{ topic }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </details>
+      {% empty %}
+      <p class="text-center text-slate-500">Curriculum coming soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. WHO IS THIS FOR ============ -->
+<section class="scroll-mt-20 py-16">
+  <div class="mx-auto max-w-3xl px-4">
+    <h2 class="text-center text-3xl font-bold md:text-4xl">Who is this course for?</h2>
+    <ul class="mt-10 space-y-4 text-slate-300">
+      <li class="flex gap-3"><span class="text-violet-400">✓</span> Beginners who want to start with AI video from zero</li>
+      <li class="flex gap-3"><span class="text-violet-400">✓</span> Content creators who want faster, better videos</li>
+      <li class="flex gap-3"><span class="text-violet-400">✓</span> Business owners who want to make their own ads</li>
+      <li class="flex gap-3"><span class="text-violet-400">✓</span> Students and freelancers who want a new skill to earn from</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 6. PRICING ============ -->
+<section id="pricing" class="scroll-mt-20 py-16">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="text-center text-3xl font-bold md:text-4xl">Choose your plan</h2>
+    <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {% for plan in plans %}
+      <div class="relative flex flex-col rounded-2xl border p-8 {% if plan.is_popular %}border-violet-500 bg-violet-500/10{% else %}border-white/10 bg-slate-900{% endif %}">
+        {% if plan.is_popular %}
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-violet-600 px-4 py-1 text-xs font-semibold">Most Popular</span>
+        {% endif %}
+        <h3 class="text-xl font-semibold">{{ plan.name }}</h3>
+        {% if plan.description %}<p class="mt-1 text-sm text-slate-400">{{ plan.description }}</p>{% endif %}
+        <p class="mt-6">
+          <span class="text-4xl font-bold">{{ plan.price }}</span>
+          {% if plan.old_price %}<span class="ml-2 text-slate-500 line-through">{{ plan.old_price }}</span>{% endif %}
+        </p>
+        <ul class="mt-6 flex-1 space-y-3 text-sm text-slate-300">
+          {% for feature in plan.feature_list %}
+            <li class="flex gap-2"><span class="text-violet-400">✓</span>{{ feature }}</li>
+          {% endfor %}
+        </ul>
+        <a href="?plan={{ plan.name|urlencode }}#inquiry"
+           class="mt-8 block rounded-full bg-violet-600 py-3 text-center font-semibold hover:bg-violet-500">Enquire Now</a>
+      </div>
+      {% empty %}
+      <p class="text-center text-slate-500 md:col-span-3">Plans coming soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. TESTIMONIALS (shows only if you added some) ============ -->
+{% if testimonials %}
+<section class="scroll-mt-20 py-16">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="text-center text-3xl font-bold md:text-4xl">What students say</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {% for t in testimonials %}
+      <div class="rounded-2xl border border-white/10 bg-slate-900 p-6">
+        <p class="text-slate-300">“{{ t.text }}”</p>
+        <div class="mt-6 flex items-center gap-3">
+          {% if t.photo %}
+            <img src="{{ t.photo.url }}" alt="{{ t.name }}" class="h-10 w-10 rounded-full object-cover">
+          {% else %}
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-violet-600 font-semibold">{{ t.name|slice:":1" }}</div>
+          {% endif %}
+          <div>
+            <p class="text-sm font-semibold">{{ t.name }}</p>
+            {% if t.role %}<p class="text-xs text-slate-400">{{ t.role }}</p>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ 8. FAQ ============ -->
+<section id="faq" class="scroll-mt-20 py-16">
+  <div class="mx-auto max-w-3xl px-4">
+    <h2 class="text-center text-3xl font-bold md:text-4xl">Frequently asked questions</h2>
+    <div class="mt-10 space-y-3">
+      {% for faq in faqs %}
+      <details class="group rounded-2xl border border-white/10 bg-slate-900 p-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+          {{ faq.question }}
+          <span class="text-slate-400 transition group-open:rotate-180">▼</span>
+        </summary>
+        <p class="mt-3 text-slate-400">{{ faq.answer|linebreaksbr }}</p>
+      </details>
+      {% empty %}
+      <p class="text-center text-slate-500">Questions and answers coming soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. INQUIRY FORM ============ -->
+<section id="inquiry" class="scroll-mt-20 border-t border-white/10 bg-slate-900/50 py-20">
+  <div class="mx-auto max-w-xl px-4">
+    <h2 class="text-center text-3xl font-bold md:text-4xl">Ready to start? <span class="text-violet-400">Send an enquiry</span></h2>
+    <p class="mt-3 text-center text-slate-400">Fill in your details and we will contact you on WhatsApp.</p>
+    {% include "partials/inquiry_form.html" %}
+  </div>
+</section>
+
+{% endblock %}

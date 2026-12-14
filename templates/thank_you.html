@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Thank you | AI Video Generator Course{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-xl px-4 py-24 text-center">
+  <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-violet-600/20 text-3xl text-violet-300">✓</div>
+  <h1 class="mt-6 text-3xl font-bold md:text-4xl">Thank you{% if name %}, {{ name }}{% endif %}!</h1>
+  <p class="mt-4 text-slate-400">We have received your enquiry. We will contact you on WhatsApp soon.</p>
+  <a href="{% url 'home' %}" class="mt-8 inline-block rounded-full bg-violet-600 px-8 py-3 font-semibold text-white hover:bg-violet-500">
+    Back to home
+  </a>
+</section>
+{% endblock %}

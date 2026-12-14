@@ -1,0 +1,17 @@
+<header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+    <a href="{% url 'home' %}" class="text-xl font-bold text-white">
+      AI Video <span class="text-violet-400">Academy</span>
+    </a>
+
+    <div class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+      <a href="{% url 'home' %}#curriculum" class="hover:text-white">Curriculum</a>
+      <a href="{% url 'home' %}#pricing" class="hover:text-white">Pricing</a>
+      <a href="{% url 'home' %}#faq" class="hover:text-white">FAQ</a>
+    </div>
+
+    <a href="{% url 'home' %}#inquiry" class="rounded-full bg-violet-600 px-5 py-2 text-sm font-semibold text-white hover:bg-violet-500">
+      Join Now
+    </a>
+  </nav>
+</header>
