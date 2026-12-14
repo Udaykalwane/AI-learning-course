@@ -14,6 +14,19 @@ A Django-based course website built to present an AI video-creation course and c
 - **WhatsApp contact:** provides a click-to-chat path for follow-up.
 - **Automated checks:** GitHub Actions runs Django system checks and the test suite on pushes and pull requests.
 
+
+## Screenshots
+
+### Homepage
+![AI Video Academy homepage](homepage.webp.png)
+
+### Course curriculum
+![Course curriculum](curriculum.webp.png)
+
+### Enquiry form
+![Student enquiry form](enquiry-form.webp.png)
+
+
 ## Tech stack
 
 | Area | Technology |
