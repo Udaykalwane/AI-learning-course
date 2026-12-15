@@ -109,9 +109,6 @@ MEDIA_ROOT = BASE_DIR / "media"
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {
-        # Manifest hashing is useful in production, but it requires collectstatic
-        # before templates can resolve static URLs. Use the non-manifest backend
-        # in development and tests so page-rendering tests do not need a build step.
         "BACKEND": (
             "whitenoise.storage.CompressedStaticFilesStorage"
             if DEBUG
@@ -129,7 +126,6 @@ if REDIS_URL:
         }
     }
 else:
-    # Suitable for local development or a single process, not shared across workers.
     CACHES = {
         "default": {
             "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
@@ -137,18 +133,11 @@ else:
         }
     }
 
-EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
-EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
-EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL") or EMAIL_HOST_USER
+# Brevo's HTTPS API works on port 443, unlike SMTP ports blocked on Render Free.
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "")
+DEFAULT_FROM_NAME = os.getenv("DEFAULT_FROM_NAME", "AI Learning Course")
 LEAD_ALERT_EMAIL = os.getenv("LEAD_ALERT_EMAIL", "")
-
-if EMAIL_HOST_USER and EMAIL_HOST_PASSWORD:
-    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-else:
-    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
