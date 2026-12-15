@@ -86,14 +86,6 @@ static/       Frontend assets
 .github/      GitHub Actions workflow
 ```
 
-## Demo Notes
-
-- This is a portfolio demonstration, not a claim of an operating training business.
-- Course content and related sections depend on entries configured in Django Admin.
-- Email notifications require valid Brevo credentials and a verified sender; the form can save enquiries without email delivery being configured.
-- WhatsApp uses a click-to-chat link; automated WhatsApp messaging is not implemented.
-- Online payments are not implemented.
-
 ## Skills Demonstrated
 
 Django application structure, database-backed content management, form validation, third-party API integration, environment-based configuration, static-file serving, automated testing, and GitHub Actions.
