@@ -2,6 +2,12 @@
 
 {% block content %}
 
+{% if using_demo_content %}
+<div class="border-b border-violet-400/20 bg-violet-500/10 px-4 py-2 text-center text-xs text-violet-200">
+  Portfolio demo · Course modules, plans and FAQs are sample content for this project showcase.
+</div>
+{% endif %}
+
 <!-- ============ 1. HERO ============ -->
 <section class="relative overflow-hidden">
   <div class="pointer-events-none absolute inset-x-0 -top-40 mx-auto h-96 max-w-3xl rounded-full bg-violet-600/30 blur-3xl"></div>
