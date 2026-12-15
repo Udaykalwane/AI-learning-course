@@ -86,11 +86,13 @@ A Django-based course website built to present an AI video-creation course and c
    python manage.py runserver
    ```
 
-6. Open:
+6. For local testing on the computer running Django:
    - Website: http://127.0.0.1:8000/
-   - Admin: http://127.0.0.1:8000/admin/
+   - Admin dashboard: http://127.0.0.1:8000/admin/
 
-   Create an admin account when needed with `python manage.py createsuperuser`.
+   These local addresses are not public links. The admin dashboard is for the project owner and requires a Django staff/superuser account. To view the project online, use the [public AI Learning Course demo](https://ai-learning-course-udaykalwane.onrender.com).
+
+   Create a local admin account when needed with `python manage.py createsuperuser`.
 
 ## Run tests
 
@@ -107,7 +109,7 @@ config/       Django project settings and URL configuration
 leads/        Enquiry form, lead model, validation and notifications
 main/         Course content models, views and page routes
 templates/    Django HTML templates
-static/       CSS and frontend static assets
+static/       CSS and frontend assets
 .github/      GitHub Actions workflow
 ```
 
