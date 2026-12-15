@@ -64,11 +64,18 @@ class LeadForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        # The plan list comes from your database, so it always matches the pricing section
-        plans = Plan.objects.filter(is_active=True)
-        self.fields["plan_interest"].choices = [("", "Not sure yet")] + [
-            (plan.name, plan.name) for plan in plans
-        ]
+        # Use database plans when configured; otherwise keep the demo pricing choices selectable.
+        plans = list(Plan.objects.filter(is_active=True))
+        plan_choices = (
+            [(plan.name, plan.name) for plan in plans]
+            if plans
+            else [
+                ("Starter Demo", "Starter Demo"),
+                ("Creator Demo", "Creator Demo"),
+                ("Portfolio Demo", "Portfolio Demo"),
+            ]
+        )
+        self.fields["plan_interest"].choices = [("", "Not sure yet")] + plan_choices
 
         # Give every normal field the same dark design
         for name, field in self.fields.items():
