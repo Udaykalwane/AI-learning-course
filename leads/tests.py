@@ -54,6 +54,16 @@ class LeadFormTests(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn("plan_interest", form.errors)
 
+    def test_demo_plan_choices_are_available_when_no_active_database_plans_exist(self):
+        Plan.objects.all().delete()
+        form = LeadForm(initial={"plan_interest": "Starter Demo"})
+
+        choices = list(form.fields["plan_interest"].choices)
+        self.assertIn(("Starter Demo", "Starter Demo"), choices)
+        self.assertIn(("Creator Demo", "Creator Demo"), choices)
+        self.assertIn(("Portfolio Demo", "Portfolio Demo"), choices)
+        self.assertEqual(form["plan_interest"].value(), "Starter Demo")
+
 
 class LeadSubmissionViewTests(TestCase):
     def setUp(self):
