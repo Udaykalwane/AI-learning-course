@@ -1,31 +1,15 @@
 # AI Learning Course Website
 
-A Django-based course website built to present an AI video-creation course and collect student enquiries. This project demonstrates a practical Python/Django application with database-backed content, form validation, an admin interface, and automated tests.
+A Django-powered landing page for an AI video-creation course. The project demonstrates a structured Django application with enquiry handling, admin-managed course content, input validation, email notifications through the Brevo HTTPS API, and automated checks.
 
 ## Live Demo
 
-[Open AI Learning Course website](https://ai-learning-course-udaykalwane.onrender.com)
-
-## Source Code
-
-[View this project on GitHub](https://github.com/Udaykalwane/AI-learning-course)
-
-![Django CI](https://github.com/Udaykalwane/AI-learning-course/actions/workflows/django.yml/badge.svg)
-
-## Features
-
-- **Course landing page:** displays course plans, curriculum modules, FAQs, testimonials, and sample videos.
-- **Enquiry form:** collects prospective student details, validates email and phone input, and requires contact consent.
-- **Database-backed content:** course plans and page content are managed through Django models.
-- **Admin dashboard:** Django Admin can be used to manage course content and enquiry records.
-- **Lead notifications:** optional email alerts can notify the site owner about new enquiries.
-- **WhatsApp contact:** provides a click-to-chat path for follow-up.
-- **Automated checks:** GitHub Actions runs Django system checks and the test suite on pushes and pull requests.
+**[Visit the AI Learning Course website](https://ai-learning-course-udaykalwane.onrender.com)**
 
 ## Screenshots
 
 ### Homepage
-![AI Video Academy homepage](homepage.webp.png)
+![AI Learning Course homepage](homepage.webp.png)
 
 ### Course curriculum
 ![Course curriculum](curriculum.webp.png)
@@ -33,7 +17,17 @@ A Django-based course website built to present an AI video-creation course and c
 ### Enquiry form
 ![Student enquiry form](enquiry-form.webp.png)
 
-## Tech stack
+## Features
+
+- **Responsive course landing page** presenting the course and its learning outcomes.
+- **Enquiry form** with server-side validation for visitor details and contact consent.
+- **Admin-managed content** for curriculum modules, plans, FAQs, testimonials, and sample videos.
+- **Lead management** through Django models and the Django Admin interface.
+- **Email notifications** sent through the Brevo transactional email HTTPS API when configured.
+- **WhatsApp follow-up link** for contacting the course team.
+- **Automated checks** through GitHub Actions for Django checks and tests.
+
+## Tech Stack
 
 | Area | Technology |
 |---|---|
@@ -43,9 +37,10 @@ A Django-based course website built to present an AI video-creation course and c
 | Forms | Django Forms, phonenumbers |
 | Static files | WhiteNoise |
 | Configuration | Environment variables, python-dotenv |
+| Email notifications | Brevo API over HTTPS |
 | CI | GitHub Actions |
 
-## Run locally
+## Run Locally
 
 ### Requirements
 
@@ -76,9 +71,9 @@ A Django-based course website built to present an AI video-creation course and c
    Copy-Item .env.example .env
    ```
 
-4. Open `.env`. For local development, keep `DEBUG=True` and set a private `SECRET_KEY`. Never commit your real `.env` file.
+4. Open `.env` and set a private `SECRET_KEY`. Keep `DEBUG=True` for local development. Brevo email notifications are optional; add the relevant Brevo settings only if you want to test them. Never commit your real `.env` file.
 
-5. Run checks, apply migrations, and start the development server:
+5. Apply migrations and start the development server:
 
    ```powershell
    python manage.py check
@@ -86,53 +81,55 @@ A Django-based course website built to present an AI video-creation course and c
    python manage.py runserver
    ```
 
-6. For local testing on the computer running Django:
-   - Website: http://127.0.0.1:8000/
-   - Admin dashboard: http://127.0.0.1:8000/admin/
+6. Open **http://127.0.0.1:8000/** in your browser. This is the local development address; recruiters and other visitors should use the [public demo](https://ai-learning-course-udaykalwane.onrender.com).
 
-   These local addresses are not public links. The admin dashboard is for the project owner and requires a Django staff/superuser account. To view the project online, use the [public AI Learning Course demo](https://ai-learning-course-udaykalwane.onrender.com).
+To access Django Admin locally, create a staff account with:
 
-   Create a local admin account when needed with `python manage.py createsuperuser`.
+```powershell
+python manage.py createsuperuser
+```
 
-## Run tests
+Then open **http://127.0.0.1:8000/admin/**.
+
+## Run Tests
 
 ```powershell
 python manage.py test --verbosity 2
 ```
 
-The same Django check and test commands are run by the GitHub Actions workflow.
+GitHub Actions also runs the Django system check and test suite on pushes and pull requests.
 
-## Project structure
+## Project Structure
 
 ```text
 config/       Django project settings and URL configuration
-leads/        Enquiry form, lead model, validation and notifications
+leads/        Enquiry form, lead model, validation and email notifications
 main/         Course content models, views and page routes
 templates/    Django HTML templates
 static/       CSS and frontend assets
 .github/      GitHub Actions workflow
 ```
 
-## Current scope and limitations
+## Notes and Limitations
 
-- This project has a public Render deployment for demonstration. Availability may vary during hosting restarts or maintenance.
-- Enquiry email alerts are optional and require SMTP environment variables.
-- WhatsApp is currently a click-to-chat flow; automated WhatsApp API messaging is not implemented.
-- Payment processing is not implemented.
-- Before public use, review the policy pages and replace any sample business, course, pricing, or legal information with accurate details.
-- The Tailwind Play CDN is convenient during development; a compiled Tailwind build would be preferable for a production deployment.
+- The public site is a portfolio/demo deployment. Free hosting may pause or restart the service.
+- Curriculum, plans, FAQs, testimonials, and sample videos are managed through Django Admin. Sections without published entries show an empty-state message.
+- Email notifications require a Brevo API key, a verified sender address, and the recipient email to be configured in environment variables. The enquiry form can still save a lead when email notifications are not configured.
+- WhatsApp follow-up uses a click-to-chat link; automated WhatsApp API messaging is not implemented.
+- Online payment processing is not implemented.
 
-## What this project demonstrates
+## What This Project Demonstrates
 
-- Structuring a Django project into reusable apps.
-- Defining database models and using Django Admin.
-- Building and validating forms.
-- Managing configuration through environment variables.
-- Handling static files with WhiteNoise.
-- Writing Django tests and running them automatically with GitHub Actions.
+- Organizing a Django project into reusable applications.
+- Designing database models and managing content through Django Admin.
+- Building and validating user-submitted forms.
+- Integrating a third-party email API over HTTPS.
+- Managing configuration with environment variables.
+- Serving static assets with WhiteNoise.
+- Writing automated tests and using GitHub Actions.
 
 ## Author
 
 **Uday Kalwane**
 
-GitHub: https://github.com/Udaykalwane
+[GitHub Profile](https://github.com/Udaykalwane)
