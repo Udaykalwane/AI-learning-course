@@ -2,6 +2,14 @@
 
 A Django-based course website built to present an AI video-creation course and collect student enquiries. This project demonstrates a practical Python/Django application with database-backed content, form validation, an admin interface, and automated tests.
 
+## Live Demo
+
+[Open AI Learning Course website](https://ai-learning-course-udaykalwane.onrender.com)
+
+## Source Code
+
+[View this project on GitHub](https://github.com/Udaykalwane/AI-learning-course)
+
 ![Django CI](https://github.com/Udaykalwane/AI-learning-course/actions/workflows/django.yml/badge.svg)
 
 ## Features
@@ -14,7 +22,6 @@ A Django-based course website built to present an AI video-creation course and c
 - **WhatsApp contact:** provides a click-to-chat path for follow-up.
 - **Automated checks:** GitHub Actions runs Django system checks and the test suite on pushes and pull requests.
 
-
 ## Screenshots
 
 ### Homepage
@@ -25,7 +32,6 @@ A Django-based course website built to present an AI video-creation course and c
 
 ### Enquiry form
 ![Student enquiry form](enquiry-form.webp.png)
-
 
 ## Tech stack
 
@@ -107,7 +113,7 @@ static/       CSS and frontend static assets
 
 ## Current scope and limitations
 
-- This is a learning and portfolio project, not a deployed production service.
+- This project has a public Render deployment for demonstration. Availability may vary during hosting restarts or maintenance.
 - Enquiry email alerts are optional and require SMTP environment variables.
 - WhatsApp is currently a click-to-chat flow; automated WhatsApp API messaging is not implemented.
 - Payment processing is not implemented.
