@@ -4,22 +4,29 @@ from django.shortcuts import redirect, render
 from main.views import home_context
 
 from .forms import LeadForm
-
 from .alerts import send_lead_email_in_background
 
 MAX_SUBMISSIONS_PER_HOUR = 5
+SUBMISSION_WINDOW_SECONDS = 60 * 60
+
+
+def _submission_cache_key(request):
+    """Return the rate-limit key for this visitor."""
+    ip = request.META.get("REMOTE_ADDR", "unknown")
+    return f"lead-form-{ip}"
 
 
 def too_many_submissions(request):
-    """Stop one visitor from sending the form again and again."""
-    # Note: when the site is online behind a server, we will improve how we read the visitor's address.
-    ip = request.META.get("REMOTE_ADDR", "unknown")
-    key = f"lead-form-{ip}"
-    count = cache.get(key, 0)
-    if count >= MAX_SUBMISSIONS_PER_HOUR:
-        return True
-    cache.set(key, count + 1, 60 * 60)
-    return False
+    """Check the visitor's limit without consuming a submission."""
+    count = cache.get(_submission_cache_key(request), 0)
+    return count >= MAX_SUBMISSIONS_PER_HOUR
+
+
+def record_submission(request):
+    """Count one accepted enquiry after its form has been validated and saved."""
+    key = _submission_cache_key(request)
+    if not cache.add(key, 1, SUBMISSION_WINDOW_SECONDS):
+        cache.incr(key)
 
 
 def submit_inquiry(request):
@@ -39,10 +46,11 @@ def submit_inquiry(request):
 
     form = LeadForm(request.POST)
     if not form.is_valid():
-        # Show the home page again, with the red error messages under the fields
+        # Invalid forms do not consume the visitor's submission allowance.
         return render(request, "home.html", home_context(form))
 
     lead = form.save()
+    record_submission(request)
     request.session["lead_name"] = lead.name
 
     send_lead_email_in_background(lead.id)
