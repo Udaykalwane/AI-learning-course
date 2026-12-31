@@ -23,14 +23,20 @@ def too_many_submissions(request):
 
 
 def record_submission(request):
-    """Count one accepted enquiry after its form has been validated and saved."""
+    """Count an accepted enquiry, recovering if the cache key expires mid-update."""
     key = _submission_cache_key(request)
-    if not cache.add(key, 1, SUBMISSION_WINDOW_SECONDS):
+    if cache.add(key, 1, SUBMISSION_WINDOW_SECONDS):
+        return
+
+    try:
         cache.incr(key)
+    except ValueError:
+        # The key may expire between cache.add() and cache.incr().
+        # Recreate it so this accepted submission is still counted.
+        cache.add(key, 1, SUBMISSION_WINDOW_SECONDS)
 
 
 def submit_inquiry(request):
-    # Someone opened this address directly, so send them to the home page
     if request.method != "POST":
         return redirect("home")
 
@@ -52,9 +58,6 @@ def submit_inquiry(request):
     lead = form.save()
     record_submission(request)
     request.session["lead_name"] = lead.name
-
     send_lead_email_in_background(lead.id)
-
-    # NEXT STEP: the WhatsApp messages will be sent from here.
 
     return redirect("thank_you")
